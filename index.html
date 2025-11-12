@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Kontak WhatsApp - Amungwho</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f1724;
+      color: #e6eef8;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .panel {
+      background: #0b1220;
+      padding: 1.5rem;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      color: #9aa4b2;
+    }
+
+    label {
+      display: block;
+      margin-top: 0.8rem;
+      font-weight: bold;
+      color: #9aa4b2;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: #e6eef8;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 1.2rem;
+      background: linear-gradient(90deg,#7c4dff,#42a5f5);
+      color: #071226;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .small {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #9aa4b2;
+      text-align: center;
+    }
+
+    /* Sorotan */
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.6rem 0;
+      cursor: pointer;
+      color: #9aa4b2;
+      font-weight: bold;
+      transition: 0.3s;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab:hover {
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+
+    .tab.active {
+      background: linear-gradient(90deg,#7c4dff,#42a5f5);
+      color: #071226;
+    }
+
+    .content {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Album grid */
+    .album {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    .album img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .album img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Popup foto */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Amungwho</h2>
+
+    <!-- Sorotan -->
+    <div class="tabs">
+      <div class="tab active" data-target="album">Album Saya</div>
+      <div class="tab" data-target="hobi">Hobi</div>
+      <div class="tab" data-target="motivasi">Motivasi</div>
+    </div>
+
+    <!-- Konten Sorotan -->
+    <div id="album" class="content active">
+      <div class="album">
+        <img src="images/1.jpeg" alt="Foto 1" />
+        <img src="images/2.jpeg" alt="Foto 2" />
+        <img src="images/3.jpeg" alt="Foto 3" />
+        <img src="images/4.jpeg" alt="Foto 4" />
+        <img src="images/5.jpeg" alt="Foto 5" />
+        <img src="images/6.jpeg" alt="Foto 6" />
+        <!-- tambahkan foto sesukamu di folder images -->
+      </div>
+    </div>
+
+    <div id="hobi" class="content">
+      <p>Hobi yang saya sukai :</p>
+      <ul>
+        <li>📸 Fotografi — menangkap momen indah.</li>
+        <li>🎵 Musik — mendengarkan dan membuat nada yang menenangkan.</li>
+        <li>💻 Coding — membangun dunia digital yang bermanfaat.</li>
+        <li>🏃‍♂️ Olahraga — menjaga tubuh tetap sehat dan bugar hihihih.</li>
+      </ul>
+    </div>
+
+    <div id="motivasi" class="content">
+      <blockquote style="border-left:4px solid #7c4dff; padding-left:10px; color:#9aa4b2;">
+        “Waktu tidak dapat di putar, di jilat, apalagi di celupin”
+      </blockquote>
+      <p style="margin-top:0.5rem;">Tetap semangat! jangan ambil pusing, mending ambil surya🌬</p>
+    </div>
+
+    <!-- Form WhatsApp -->
+    <h2 style="margin-top:1.5rem;">Tak kenal maka tak kenal...
+        "WhatsApp"</h2>
+
+    <label for="name">Nama</label>
+    <input id="name" type="text" placeholder="Nama kamu..." />
+
+    <label for="message">Pesan</label>
+    <textarea id="message" rows="4" placeholder="Tulis pesan yg ingin di sampaikan..."></textarea>
+
+    <button id="sendBtn">Kirim via WhatsApp</button>
+
+    <div class="small">Pesan akan dibuka di WhatsApp Anda untuk dikirim otomatis.</div>
+  </div>
+
+  <!-- Popup Gambar -->
+  <div class="overlay" id="overlay">
+    <img src="" alt="Foto" id="popupImg">
+  </div>
+
+  <script>
+    // --- Script Tab Sorotan ---
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".content");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const target = tab.getAttribute("data-target");
+        contents.forEach(c => c.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // --- Popup Foto ---
+    const overlay = document.getElementById("overlay");
+    const popupImg = document.getElementById("popupImg");
+    const images = document.querySelectorAll(".album img");
+
+    images.forEach(img => {
+      img.addEventListener("click", () => {
+        popupImg.src = img.src;
+        overlay.style.display = "flex";
+      });
+    });
+
+    overlay.addEventListener("click", () => {
+      overlay.style.display = "none";
+    });
+
+    // --- WhatsApp ---
+    const sendBtn = document.getElementById("sendBtn");
+    const nameEl = document.getElementById("name");
+    const msgEl = document.getElementById("message");
+
+    sendBtn.addEventListener("click", () => {
+      const name = nameEl.value.trim();
+      const msg = msgEl.value.trim();
+
+      if (!name || !msg) {
+        alert("Harap isi Nama dan Pesan sebelum mengirim!");
+        return;
+      }
+
+      const nomor = "6281278974703"; // Ganti nomor WhatsApp kamu
+      const text = `Halo! Saya ${name}.\n\nPesan:\n${msg}`;
+      const url = `https://wa.me/${nomor}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
